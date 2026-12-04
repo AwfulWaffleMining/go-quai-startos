@@ -44,6 +44,18 @@ subcontainers run from it. Its runtime stage upgrades the `alpine:3.22` base's
 CA store, a temporary layer that comes out once that base tag is rebuilt on a
 fixed store.
 
+One upstream patch is carried in `patches/` and applied to the go-quai source
+after checkout. `PendingHeadersMap` passes the result of `GetBlockByHash`
+straight into `calculateFrontierPoints`, which dereferences it on its first
+line, so a block the in-memory `recentBlocks` LRU still refers to but the
+database no longer holds panics the node — a restart loop, because the
+condition survives the restart. An unclean shutdown is what produces it. The
+same file nil-checks the same call in `ComputePendingHeaders` and degrades
+(`"zone block not found for hash"` in the log), which is the signature to look
+for just before the panic. Unfixed in v0.56.0, v0.56.1, v0.57.0, v0.57.1 and on
+`main`, so a version bump is not the remedy. Drop the patch once a release
+carries the fix; `git apply` fails the build if it stops applying.
+
 | What          | Detail                                                                      |
 | ------------- | --------------------------------------------------------------------------- |
 | Image source  | Custom Dockerfile: go-quai compiled from the pinned upstream tag and commit |

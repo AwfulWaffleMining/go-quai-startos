@@ -13,6 +13,18 @@ WORKDIR /src
 RUN git -c advice.detachedHead=false clone --depth 1 --branch "${GO_QUAI_VERSION}" https://github.com/dominant-strategies/go-quai.git . \
  && git checkout -q "${GO_QUAI_COMMIT}" \
  && test "$(git rev-parse HEAD)" = "${GO_QUAI_COMMIT}"
+
+# Upstream crash fix, carried here until it lands in a go-quai release.
+# PendingHeadersMap hands calculateFrontierPoints the result of
+# GetBlockByHash without a nil check; that function dereferences it on its
+# first line, so a hash the recentBlocks LRU still holds but the database no
+# longer has takes the whole node down. Unfixed in v0.56.0, v0.56.1, v0.57.0,
+# v0.57.1 and on main (6561a9f) -- the file is byte-identical in all five.
+# `git apply` fails the build if the patch stops applying, which is what we
+# want the next time GO_QUAI_COMMIT moves.
+COPY patches/ /patches/
+RUN git apply --verbose /patches/0001-nil-check-leader-block.patch
+
 RUN go mod download && make go-quai
 
 FROM alpine:3.22

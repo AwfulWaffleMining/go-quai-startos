@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.56.1:2',
+  version: '0.56.1:3',
   releaseNotes: {
     en_US:
-      'Packaging update: the go-quai source is checked against the exact release before it is built. Nothing changes in how the node runs.',
+      'Fixes a crash that could stop the node from starting. After an unclean shutdown, go-quai could try to use a block it no longer had on disk and shut itself down, over and over. The node now skips that block and keeps running.',
     es_ES:
-      'Actualización del empaquetado: el código fuente de go-quai se verifica contra la versión exacta antes de compilarse. No cambia nada en el funcionamiento del nodo.',
+      'Corrige un fallo que podía impedir que el nodo arrancara. Tras un apagado incorrecto, go-quai podía intentar usar un bloque que ya no tenía en disco y cerrarse, una y otra vez. Ahora el nodo omite ese bloque y sigue funcionando.',
     de_DE:
-      'Paketierungs-Update: Der go-quai-Quellcode wird vor dem Bauen gegen die exakte Version geprüft. An der Funktionsweise des Knotens ändert sich nichts.',
+      'Behebt einen Absturz, der den Start des Knotens verhindern konnte. Nach einem unsauberen Herunterfahren konnte go-quai versuchen, einen Block zu verwenden, den es nicht mehr auf der Festplatte hatte, und sich immer wieder beenden. Der Knoten überspringt diesen Block nun und läuft weiter.',
     pl_PL:
-      'Aktualizacja pakietu: kod źródłowy go-quai jest sprawdzany względem dokładnego wydania przed kompilacją. Działanie węzła się nie zmienia.',
+      'Naprawia awarię, która mogła uniemożliwić uruchomienie węzła. Po nieprawidłowym zamknięciu go-quai mógł próbować użyć bloku, którego nie miał już na dysku, i zamykać się w kółko. Węzeł pomija teraz taki blok i działa dalej.',
     fr_FR:
-      "Mise à jour de l'empaquetage : le code source de go-quai est vérifié par rapport à la version exacte avant d'être compilé. Rien ne change dans le fonctionnement du nœud.",
+      "Corrige un plantage qui pouvait empêcher le nœud de démarrer. Après un arrêt brutal, go-quai pouvait tenter d'utiliser un bloc qu'il n'avait plus sur le disque et s'arrêter, encore et encore. Le nœud ignore désormais ce bloc et continue de fonctionner.",
   },
   migrations: {
     up: async ({ effects }) => {},
