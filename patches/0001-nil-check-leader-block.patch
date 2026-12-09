@@ -1,0 +1,18 @@
+diff --git a/cmd/utils/hierarchical_coordinator.go b/cmd/utils/hierarchical_coordinator.go
+index 85538d0..befac4e 100644
+--- a/cmd/utils/hierarchical_coordinator.go
++++ b/cmd/utils/hierarchical_coordinator.go
+@@ -837,6 +837,13 @@ search:
+ 		otherNodes := hc.GetNodeListForLocation(location, badHashes)
+ 		for _, node := range otherNodes {
+ 			leaderBlock := backend.GetBlockByHash(node.hash)
++			if leaderBlock == nil {
++				// The recentBlocks LRU can outlive the block in the database
++				// (reorg, prune, unclean shutdown). Skip this candidate rather
++				// than dereferencing nil in calculateFrontierPoints.
++				log.Global.WithField("hash", node.hash.String()).Error("leader block not found for hash")
++				continue
++			}
+ 			modifiedConstraintMap, err = hc.calculateFrontierPoints(modifiedConstraintMap, leaderBlock, first)
+ 			first = false
+ 			if err != nil {
