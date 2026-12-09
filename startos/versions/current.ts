@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.57.1:1',
+  version: '0.57.1:2',
   releaseNotes: {
     en_US:
       'Required update. Updates go-quai to v0.57.1, which supports the Polaris network upgrade. Earlier versions of this package stop syncing at a fixed block and never pass it, however often they are restarted or resynced. Also fixes a crash that could stop the node from starting after an unclean shutdown.',

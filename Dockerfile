@@ -27,6 +27,15 @@ RUN git apply --verbose /patches/0001-nil-check-leader-block.patch
 
 RUN go mod download && make go-quai
 
+# Record every params file the source opens at runtime, so the runtime stage can
+# assert it actually shipped them. v0.57.0 added founder_forfeiture_addresses.json
+# to this set and a hard-coded COPY list missed it: the image built clean and the
+# node died on first start. Failing the BUILD is the behaviour we want.
+RUN grep -rhoE '"params/[a-z_]+\.json"' --include=*.go . \
+  | tr -d '"' | sort -u > /params-needed.txt \
+ && test -s /params-needed.txt \
+ && cat /params-needed.txt
+
 FROM alpine:3.22
 RUN apk add --no-cache ca-certificates curl tar zstd
 # The base image's CA store is only as current as its last release.
@@ -40,8 +49,16 @@ RUN apk upgrade --no-cache ca-certificates ca-certificates-bundle \
 WORKDIR /opt/go-quai
 COPY --from=builder /src/build/bin/go-quai /usr/local/bin/go-quai
 COPY --from=builder /src/VERSION ./VERSION
-COPY --from=builder /src/params/genesis_alloc.json ./params/genesis_alloc.json
-COPY --from=builder /src/params/forfeiture_addresses.json ./params/forfeiture_addresses.json
+COPY --from=builder /src/params/*.json ./params/
+COPY --from=builder /params-needed.txt /tmp/params-needed.txt
+# Fail the build, not the first start, if the binary wants a params file the
+# image does not carry.
+RUN set -eu; \
+    while read -r f; do \
+      test -n "$f" || continue; \
+      test -f "/opt/go-quai/$f" || { echo "missing required params file: $f" >&2; exit 1; }; \
+    done < /tmp/params-needed.txt; \
+    rm /tmp/params-needed.txt
 RUN ln -s /data/nodelogs /opt/go-quai/nodelogs
 
 COPY docker_entrypoint.sh /usr/local/bin/docker_entrypoint.sh
