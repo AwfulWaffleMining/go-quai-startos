@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.56.1:3',
+  version: '0.57.1:1',
   releaseNotes: {
     en_US:
-      'Fixes a crash that could stop the node from starting. After an unclean shutdown, go-quai could try to use a block it no longer had on disk and shut itself down, over and over. The node now skips that block and keeps running.',
+      'Required update. Updates go-quai to v0.57.1, which supports the Polaris network upgrade. Earlier versions of this package stop syncing at a fixed block and never pass it, however often they are restarted or resynced. Also fixes a crash that could stop the node from starting after an unclean shutdown.',
     es_ES:
-      'Corrige un fallo que podía impedir que el nodo arrancara. Tras un apagado incorrecto, go-quai podía intentar usar un bloque que ya no tenía en disco y cerrarse, una y otra vez. Ahora el nodo omite ese bloque y sigue funcionando.',
+      'Actualización necesaria. Actualiza go-quai a la v0.57.1, compatible con la actualización de red Polaris. Las versiones anteriores de este paquete dejan de sincronizarse en un bloque fijo y nunca lo superan, por muchas veces que se reinicien o se vuelvan a sincronizar. También corrige un fallo que podía impedir que el nodo arrancara tras un apagado incorrecto.',
     de_DE:
-      'Behebt einen Absturz, der den Start des Knotens verhindern konnte. Nach einem unsauberen Herunterfahren konnte go-quai versuchen, einen Block zu verwenden, den es nicht mehr auf der Festplatte hatte, und sich immer wieder beenden. Der Knoten überspringt diesen Block nun und läuft weiter.',
+      'Erforderliches Update. Aktualisiert go-quai auf v0.57.1, das das Netzwerk-Upgrade Polaris unterstützt. Frühere Versionen dieses Pakets bleiben bei einem festen Block stehen und kommen nie darüber hinaus, egal wie oft sie neu gestartet oder neu synchronisiert werden. Behebt außerdem einen Absturz, der den Start des Knotens nach einem unsauberen Herunterfahren verhindern konnte.',
     pl_PL:
-      'Naprawia awarię, która mogła uniemożliwić uruchomienie węzła. Po nieprawidłowym zamknięciu go-quai mógł próbować użyć bloku, którego nie miał już na dysku, i zamykać się w kółko. Węzeł pomija teraz taki blok i działa dalej.',
+      'Wymagana aktualizacja. Aktualizuje go-quai do wersji v0.57.1, która obsługuje aktualizację sieci Polaris. Wcześniejsze wersje tego pakietu zatrzymują synchronizację na stałym bloku i nigdy go nie przekraczają, niezależnie od tego, ile razy zostaną uruchomione ponownie lub zsynchronizowane od nowa. Naprawia też awarię, która mogła uniemożliwić uruchomienie węzła po nieprawidłowym zamknięciu.',
     fr_FR:
-      "Corrige un plantage qui pouvait empêcher le nœud de démarrer. Après un arrêt brutal, go-quai pouvait tenter d'utiliser un bloc qu'il n'avait plus sur le disque et s'arrêter, encore et encore. Le nœud ignore désormais ce bloc et continue de fonctionner.",
+      "Mise à jour nécessaire. Met go-quai à jour vers la v0.57.1, qui prend en charge la mise à niveau réseau Polaris. Les versions précédentes de ce paquet cessent de se synchroniser à un bloc fixe et ne le dépassent jamais, quel que soit le nombre de redémarrages ou de resynchronisations. Corrige également un plantage qui pouvait empêcher le nœud de démarrer après un arrêt brutal.",
   },
   migrations: {
     up: async ({ effects }) => {},

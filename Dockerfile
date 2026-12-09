@@ -1,7 +1,7 @@
 # go-quai for StartOS: built from a pinned upstream tag and its commit.
 # The tag is passed from startos/manifest/index.ts (images['go-quai'].source.dockerBuild.buildArgs).
-ARG GO_QUAI_VERSION=v0.56.1
-ARG GO_QUAI_COMMIT=5917bf5e2ced1d3f1cafdde6bc6fa3345fb71c3e
+ARG GO_QUAI_VERSION=v0.57.1
+ARG GO_QUAI_COMMIT=6561a9f89a027fb5b76fbe75ecf48ffe93c8370d
 
 # Upstream's own Dockerfile uses golang:1.23, but go.mod declares `go 1.24`,
 # so build with 1.24 directly instead of relying on a toolchain download.

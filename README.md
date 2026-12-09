@@ -53,8 +53,22 @@ condition survives the restart. An unclean shutdown is what produces it. The
 same file nil-checks the same call in `ComputePendingHeaders` and degrades
 (`"zone block not found for hash"` in the log), which is the signature to look
 for just before the panic. Unfixed in v0.56.0, v0.56.1, v0.57.0, v0.57.1 and on
-`main`, so a version bump is not the remedy. Drop the patch once a release
-carries the fix; `git apply` fails the build if it stops applying.
+`main`, so no bump available at the time of writing carried the fix. Drop the
+patch once a release does; `git apply` fails the build if it stops applying.
+
+**The pinned version floor is a consensus matter, not a preference.**
+`PolarisForkBlock = 2444574` was introduced in go-quai v0.57.0 and is keyed on
+prime terminus height. It changes block validation itself —
+`core/headerchain_validation.go` gates `checkPowIdentity` on it, and
+`core/state_transition.go`, `core/state_processor.go` and
+`core/state/gen_allocs.go` all branch on it. A node built from v0.56.x applies
+the pre-fork rules, rejects every block past the activation point, and parks at
+a fixed height permanently: restarting does not help, and neither does a fresh
+snapshot, because the next sync halts at the same block. The symptom is a Chain
+Sync figure that never moves while the header figure keeps climbing, with
+timeouts on the prime (`//blocks`) topic in the log. Never pin this package
+below v0.57.1, and treat any future upstream fork the same way — a release that
+adds a `…ForkBlock` constant is mandatory, not optional.
 
 | What          | Detail                                                                      |
 | ------------- | --------------------------------------------------------------------------- |
