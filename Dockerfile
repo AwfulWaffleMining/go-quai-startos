@@ -31,7 +31,8 @@ RUN go mod download && make go-quai
 # assert it actually shipped them. v0.57.0 added founder_forfeiture_addresses.json
 # to this set and a hard-coded COPY list missed it: the image built clean and the
 # node died on first start. Failing the BUILD is the behaviour we want.
-RUN grep -rhoE '"params/[a-z_]+\.json"' --include=*.go . \
+# Note: this stage is alpine, so grep is BusyBox and has no --include. Use find.
+RUN find . -name '*.go' -type f -exec grep -hoE '"params/[a-z_]+\.json"' {} + \
   | tr -d '"' | sort -u > /params-needed.txt \
  && test -s /params-needed.txt \
  && cat /params-needed.txt
